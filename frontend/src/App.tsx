@@ -58,8 +58,7 @@ export default function App() {
   );
   const indexing = useIndexing(onIndexed);
 
-  // A finished upload refreshes the list and selects the new repository, so the
-  // user lands on it ready to index.
+
   const onUploaded = useCallback(
     (repository: RepositorySummary) => {
       void reload().then(() => select(repository.id));
@@ -73,7 +72,7 @@ export default function App() {
   const selected = repos.selected;
   const selectedId = repos.selectedId;
 
-  // Results are bound to the repository they were produced for; never show them under another repository.
+  
   const activeInvestigation =
     investigations.active && investigations.active.repositoryId === selectedId ? investigations.active : null;
   const retrievalRun = retrieval.run && retrieval.run.repositoryId === selectedId ? retrieval.run : null;
@@ -129,7 +128,7 @@ export default function App() {
     [evidence, investigations, reload, retrieval, select],
   );
 
-  // Close the evidence drawer automatically when the layout gains a dedicated column.
+  
   useEffect(() => {
     if (isWide) setEvidenceOpen(false);
     if (isMedium) setRailOpen(false);
